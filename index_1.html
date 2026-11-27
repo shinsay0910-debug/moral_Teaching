@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khảo sát thực hành giảng dạy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 차분하고 정중한 학술 설문, 여백 넉넉히
+   IDEA: 교원 양성과정에서 배포하는 인쇄 설문지 — 한 장씩 넘기는 문항지
+   PICTURE: 설문 자체가 그림. 상단 진행 막대와 한 열짜리 문항 카드
+   COLOUR and TYPE: 흰 종이 + 짙은 자두색 머리띠 + 첨삭 펜 같은 주홍 강조 / Noto Serif KR 제목, Noto Sans KR 본문
+   LAYOUT: 760px 단일 열, 섹션 띠, 하단 고정 진행·제출 바 */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f2f7,#141218);--paper:light-dark(#ffffff,#1e1b25);--ink:light-dark(#1d1a24,#ece8f3);
+--mute:light-dark(#5d5868,#a9a3b5);--line:light-dark(#dcd7e4,#3a3545);--plum:light-dark(#33295e,#2a2148);
+--acc:light-dark(#d4492c,#ff7a5c);--soft:light-dark(#f0ecf7,#2a2533);--sel:light-dark(#33295e,#8f7fe0);--selink:light-dark(#fff,#120f1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;}
+header{background:var(--plum);color:#fff;padding:clamp(28px,5vw,56px) max(5vw,16px) clamp(56px,7vw,84px)}
+.wrap{max-width:760px;margin:0 auto}
+h1{font:700 clamp(26px,4.4vw,40px)/1.2 "Noto Serif",serif;margin:0 0 14px;text-wrap:balance}
+header p{margin:0 0 8px;color:#ddd6f0;max-width:62ch}
+main{padding:0 max(4vw,12px) 140px;margin-top:-44px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3.4vw,30px);margin-bottom:14px}
+.legend{display:grid;gap:20px}
+.lt{margin:0;font:700 19px/1.3 "Noto Serif",serif;color:var(--ink)}
+.sc h4{margin:0 0 8px;font-size:15px;font-weight:700}
+.sc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.sc li{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border-radius:10px;background:var(--soft);text-align:center;font-size:13px;line-height:1.35;color:var(--mute)}
+.sc li b{font-size:18px;line-height:1;color:var(--ink)}
+.ln{margin:0;padding-top:16px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+.ln strong{color:var(--acc)}
+@media(max-width:600px){.sc ol{grid-template-columns:minmax(0,1fr)}.sc li{flex-direction:row;gap:12px;padding:8px 12px;text-align:start;font-size:14px}.sc li b{width:20px;flex:none}}
+.banner{border-color:var(--acc);display:none}.banner.on{display:block}
+h2{font:700 22px/1.3 "Noto Serif",serif;margin:34px 4px 12px;display:flex;gap:10px;align-items:baseline}
+h2 span{color:var(--acc)}
+h3{font:600 17px/1.4 "Be Vietnam Pro",sans-serif;margin:22px 0 8px;color:var(--mute)}
+fieldset{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:clamp(18px,3.2vw,28px);margin:0 0 14px;scroll-margin-top:20px}
+fieldset.err{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 25%,transparent)}
+legend{display:contents}
+.qt{font-weight:700;font-size:17px;margin:0 0 4px;display:flex;gap:8px}
+.qt i{font-style:normal;color:var(--acc);flex:none}
+.qh{font-size:14px;color:var(--mute);margin:0 0 14px}
+.msg{display:none;color:var(--acc);font-size:14px;margin-top:10px}.err .msg{display:block}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;min-height:46px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;transition:background .15s}
+.opt:hover{background:var(--soft)}
+.opt input{width:20px;height:20px;accent-color:var(--sel);flex:none;margin:0}
+.opt:has(input:checked){border-color:var(--sel);background:var(--soft)}
+.opt:has(input:disabled){opacity:.45;cursor:not-allowed}
+.etc{margin:6px 0 0 34px}
+input[type=text],textarea{width:100%;font:16px/1.5 inherit;font-family:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:130px;resize:vertical}
+input:focus-visible,textarea:focus-visible,.pill:has(input:focus-visible),button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.scale.na{grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.25fr)}
+.pill{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;padding:8px 4px;border:1px solid var(--line);border-radius:10px;cursor:pointer;text-align:center;font-size:13px;line-height:1.3;color:var(--mute)}
+.pill b{font-size:17px;color:var(--ink)}
+.pill input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.pill:hover{background:var(--soft)}
+.pill:has(input:checked){background:var(--sel);border-color:var(--sel);color:var(--selink)}
+.pill:has(input:checked) b{color:var(--selink)}
+.rows{display:grid;gap:16px}
+.row{display:grid;gap:8px;padding-top:14px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0;padding-top:0}
+.row p{margin:0}
+.anch{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute);margin:-6px 0 12px}
+.bar{position:fixed;inset:auto 0 0 0;background:var(--paper);border-top:1px solid var(--line);padding:12px max(4vw,12px);z-index:5}
+.bar .wrap{display:flex;align-items:center;gap:16px}
+.prog{flex:1;display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.track{height:8px;border-radius:8px;background:var(--soft);overflow:hidden}
+.track div{height:100%;width:0;background:var(--acc);transition:width .3s}
+button{font:700 16px/1 inherit;font-family:inherit;min-height:46px;padding:0 22px;border-radius:10px;border:0;background:var(--plum);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.5;cursor:wait}
+#done{display:none;text-align:center;padding:56px 20px}
+#done h2{justify-content:center}
+.note{font-size:14px;color:var(--mute)}
+@media(max-width:600px){.scale,.scale.na{grid-template-columns:minmax(0,1fr)}.pill{flex-direction:row;justify-content:flex-start;gap:12px;min-height:44px;padding:8px 14px;text-align:start;font-size:14px}.pill b{width:18px;flex:none}.bar .wrap{gap:10px}button{padding:0 16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Phiếu khảo sát về trải nghiệm và những khó khăn trong hoạt động thực hành giảng dạy tiếng Hàn</h1>
+<p>Khảo sát này nhằm tìm hiểu những khó khăn mà giáo viên tiếng Hàn tương lai gặp phải trong quá trình thực hành giảng dạy, bao gồm dự giờ, soạn giáo án và dạy thử, đồng thời đánh giá những lợi ích mà các hoạt động thực hành mang lại.</p>
+<p>Vui lòng trả lời các câu hỏi dựa trên những trải nghiệm thực tế của bản thân trong quá trình tham gia khóa đào tạo giáo viên tiếng Hàn.</p>
+</div></header>
+<main><div class="wrap">
+<div class="card banner" id="prev"></div>
+<div class="card legend"><h3 class="lt">Thang đánh giá chung</h3><div class="sc"><h4>Mức độ khó khăn</h4><ol><li><b>1</b><span>Hoàn toàn không khó khăn</span></li><li><b>2</b><span>Không khó khăn</span></li><li><b>3</b><span>Bình thường</span></li><li><b>4</b><span>Khó khăn</span></li><li><b>5</b><span>Rất khó khăn</span></li></ol></div><div class="sc"><h4>Mức độ hữu ích</h4><ol><li><b>1</b><span>Hoàn toàn không hữu ích</span></li><li><b>2</b><span>Không hữu ích</span></li><li><b>3</b><span>Bình thường</span></li><li><b>4</b><span>Hữu ích</span></li><li><b>5</b><span>Rất hữu ích</span></li></ol></div><p class="ln">Tất cả các câu hỏi đều <strong>bắt buộc</strong>, trừ câu hỏi tự luận.<br>Câu trả lời đang làm dở được lưu tạm trên trình duyệt này.</p></div>
+<form id="f" novalidate></form>
+<div class="card" id="done"><h2>Xin chân thành cảm ơn Anh/Chị đã dành thời gian tham gia khảo sát!</h2><p>Câu trả lời đã được gửi. Anh/Chị có thể đóng trang này.</p></div>
+</div></main>
+<div class="bar"><div class="wrap">
+<div class="prog"><span id="ptxt">0 / 0</span><div class="track"><div id="pbar"></div></div></div>
+<button type="button" id="submit">Gửi khảo sát</button>
+</div></div>
+<script>
+{
+const SC={D:['Hoàn toàn không khó khăn','Không khó khăn','Bình thường','Khó khăn','Rất khó khăn'],H:['Hoàn toàn không hữu ích','Không hữu ích','Bình thường','Hữu ích','Rất hữu ích'],S:['Hoàn toàn không hài lòng','Không hài lòng','Bình thường','Hài lòng','Rất hài lòng']};
+const Q=[{"sec": "A", "title": "THÔNG TIN CƠ BẢN VÀ KINH NGHIỆM THỰC HÀNH GIẢNG DẠY"}, {"n": 1, "q": "Anh/Chị đã có kinh nghiệm giảng dạy tiếng Hàn chưa?", "t": "single", "o": ["Chưa có kinh nghiệm", "Dưới 1 năm", "Từ 1 năm đến dưới 3 năm", "Từ 3 năm trở lên"]}, {"n": 2, "q": "Nội dung giảng dạy chính trong giáo án mà Anh/Chị đã soạn trong đợt thực hành này là gì?", "t": "single", "o": ["Từ vựng", "Ngữ pháp", "Cả từ vựng và ngữ pháp", "Khác"]}, {"n": 3, "q": "Giáo án mà Anh/Chị đã soạn trong đợt thực hành này bao gồm những giai đoạn nào?", "t": "single", "o": ["Giai đoạn mở đầu và giới thiệu, giải thích kiến thức", "Giai đoạn mở đầu, giới thiệu, giải thích kiến thức và luyện tập", "Toàn bộ tiết học, từ giai đoạn mở đầu đến giai đoạn kết thúc", "Khác"]}, {"n": 4, "q": "Anh/Chị đã soạn giáo án theo hình thức nào?", "t": "single", "o": ["Tự soạn giáo án một mình", "Cùng soạn giáo án với các bạn học khác", "Thảo luận với các bạn học khác, sau đó tự soạn giáo án", "Khác"]}, {"sec": "B", "title": "NHỮNG KHÓ KHĂN VÀ HIỆU QUẢ CỦA HOẠT ĐỘNG DỰ GIỜ"}, {"n": 5, "q": "Trong quá trình dự giờ, Anh/Chị gặp khó khăn ở mức độ nào đối với các nội dung sau?", "t": "matrix", "sc": "D", "r": ["Hiểu được mục đích và ý đồ sư phạm của giáo viên khi tổ chức từng hoạt động trong giờ học", "Quan sát và ghi chép cụ thể lời nói, cách đặt câu hỏi và phương pháp giải thích của giáo viên", "Quan sát và phân tích sự tương tác giữa giáo viên và người học", "Nhận biết phản ứng và mức độ hiểu bài của người học", "Vận dụng những nội dung đã quan sát được vào việc soạn giáo án của bản thân"]}, {"n": 6, "q": "Những nội dung nào trong hoạt động dự giờ mang lại nhiều lợi ích nhất cho Anh/Chị?", "t": "multi", "o": ["Hiểu được tiến trình tổng thể và cách tổ chức các giai đoạn của tiết học", "Học được cách giải thích ngữ pháp và từ vựng", "Học được cách sử dụng ngôn ngữ của giáo viên phù hợp với trình độ người học", "Học được cách đặt câu hỏi và khuyến khích người học trả lời", "Học được cách tổ chức các hoạt động luyện tập và học tập", "Học được cách sử dụng học liệu và đồ dùng dạy học", "Học được cách quản lý thời gian trong tiết học", "Học được cách xử lý lỗi sai của người học", "Không có nội dung nào thực sự hữu ích", "Khác"], "max": 3, "ex": ["Không có nội dung nào thực sự hữu ích"]}, {"n": 7, "q": "Hoạt động dự giờ đã giúp ích cho việc soạn giáo án của Anh/Chị ở mức độ nào?", "t": "scale", "sc": "H"}, {"n": 8, "q": "Điều gì khiến Anh/Chị cảm thấy chưa hài lòng nhất trong quá trình dự giờ?", "t": "single", "o": ["Thời lượng dự giờ chưa đủ", "Chưa được dự giờ các lớp học ở nhiều trình độ và loại hình khác nhau", "Khó xác định những nội dung cần tập trung quan sát", "Khó vận dụng những nội dung đã quan sát được vào giáo án của bản thân", "Thiếu cơ hội thảo luận và nhận phản hồi sau khi dự giờ", "Không có điều gì khiến tôi cảm thấy chưa hài lòng", "Khác"]}, {"n": 9, "q": "Hãy trình bày cụ thể điều khiến Anh/Chị ấn tượng nhất hoặc cảm thấy khó khăn nhất trong quá trình dự giờ.", "t": "text"}, {"sec": "C", "title": "NHỮNG KHÓ KHĂN TRONG QUÁ TRÌNH SOẠN GIÁO ÁN"}, {"sub": "C-1. Mức độ khó khăn chung khi soạn giáo án"}, {"n": 10, "q": "Nhìn chung, quá trình soạn giáo án khó khăn đối với Anh/Chị ở mức độ nào?", "t": "scale", "sc": "D"}, {"n": 11, "q": "Khi soạn giáo án, Anh/Chị gặp khó khăn ở mức độ nào đối với từng giai đoạn của tiết học dưới đây?", "t": "matrix", "sc": "D", "r": ["Mở đầu: Khơi gợi sự quan tâm, hứng thú của người học và dẫn dắt vào chủ đề bài học", "Giới thiệu và giải thích kiến thức: Giải thích ý nghĩa và cách sử dụng của ngữ pháp hoặc từ vựng mục tiêu", "Luyện tập: Thiết kế các hoạt động giúp người học luyện tập lặp lại và sử dụng chính xác kiến thức đã học", "Vận dụng: Thiết kế các hoạt động giúp người học sử dụng kiến thức đã học trong những tình huống giao tiếp thực tế", "Kết thúc: Tổng kết nội dung bài học và kiểm tra mức độ hiểu bài của người học"]}, {"sub": "C-2. Thiết kế cấu trúc bài học và nội dung giảng dạy"}, {"n": 12, "q": "Khi lập kế hoạch và xây dựng nội dung tổng thể của giáo án, Anh/Chị gặp khó khăn ở mức độ nào đối với các nội dung sau?", "t": "matrix", "sc": "D", "r": ["Xác định mục tiêu bài học một cách cụ thể và rõ ràng", "Lựa chọn nội dung giảng dạy phù hợp với trình độ tiếng Hàn của người học", "Sắp xếp nội dung giảng dạy phù hợp với từng giai đoạn của tiết học", "Thiết kế các giai đoạn của tiết học có sự liên kết tự nhiên và hợp lý", "Phân bổ thời gian phù hợp cho từng hoạt động trong tiết học", "Thiết kế hoạt động học tập và cách kiểm tra kết quả học tập phù hợp với mục tiêu bài học"]}, {"n": 13, "q": "Khi chuẩn bị nội dung giảng dạy ngữ pháp hoặc từ vựng, Anh/Chị gặp khó khăn ở mức độ nào đối với các nội dung sau?", "t": "matrix", "sc": "D", "r": ["Hiểu chính xác ý nghĩa của ngữ pháp hoặc từ vựng cần giảng dạy", "Giải thích ý nghĩa của ngữ pháp hoặc từ vựng sao cho người học dễ hiểu", "Giải thích chính xác hình thức và quy tắc sử dụng của ngữ pháp", "Tạo ví dụ hoặc tình huống sử dụng phù hợp với trình độ người học", "Liên hệ ý nghĩa của ngữ pháp hoặc từ vựng với các tình huống sử dụng trong thực tế"]}, {"sub": "C-3. Thiết kế lời nói của giáo viên và sự tương tác với người học"}, {"n": 14, "q": "Khi viết cụ thể lời nói của giáo viên và nội dung tương tác với người học trong giáo án, Anh/Chị gặp khó khăn ở mức độ nào đối với các nội dung sau?", "t": "matrix", "sc": "D", "r": ["Sử dụng tiếng Hàn đơn giản, chính xác và phù hợp với trình độ người học", "Chuyển những nội dung cần giải thích thành lời nói cụ thể của giáo viên trong lớp học", "Xây dựng các câu hỏi nhằm khuyến khích người học tham gia vào bài học", "Dự đoán câu trả lời hoặc phản ứng của người học đối với câu hỏi của giáo viên", "Chuẩn bị cách phản hồi đối với lỗi sai hoặc những phản ứng ngoài dự kiến của người học"]}, {"sub": "C-4. Thiết kế hoạt động học tập và học liệu giảng dạy"}, {"n": 15, "q": "Khi chuẩn bị các hoạt động học tập và học liệu giảng dạy, Anh/Chị gặp khó khăn ở mức độ nào đối với các nội dung sau?", "t": "matrix", "sc": "D", "r": ["Lựa chọn hoặc xây dựng hoạt động học tập phù hợp với mục tiêu bài học", "Thiết kế các hoạt động khuyến khích người học tham gia tích cực", "Thiết kế học liệu như hình ảnh, PowerPoint, phiếu bài tập, v.v.", "Viết lời hướng dẫn của giáo viên để giải thích cách thực hiện các hoạt động học tập"]}, {"sub": "C-5. Nguyên nhân gây khó khăn khi soạn giáo án"}, {"n": 16, "q": "Phần nào trong quá trình soạn giáo án khiến Anh/Chị gặp nhiều khó khăn nhất?", "t": "single", "o": ["Xác định mục tiêu bài học", "Xây dựng nội dung cho từng giai đoạn của tiết học", "Giải thích ý nghĩa và cách sử dụng ngữ pháp, từ vựng", "Xây dựng ví dụ và tình huống sử dụng phù hợp", "Thiết kế hoạt động học tập", "Viết lời nói và câu hỏi của giáo viên", "Thiết kế học liệu giảng dạy", "Phân bổ thời gian", "Không có nội dung nào đặc biệt khó khăn", "Khác"]}, {"n": 17, "q": "Theo Anh/Chị, những nguyên nhân chính khiến việc soạn giáo án trở nên khó khăn là gì?", "t": "multi", "o": ["Thiếu kiến thức về phương pháp giảng dạy tiếng Hàn", "Chưa hiểu đầy đủ về ngữ pháp và từ vựng tiếng Hàn", "Năng lực diễn đạt bằng tiếng Hàn của bản thân còn hạn chế", "Khó hiểu rõ trình độ và đặc điểm của người học tiếng Hàn thực tế", "Thiếu kinh nghiệm giảng dạy thực tế", "Chưa hiểu đầy đủ về phương pháp và quy trình soạn giáo án", "Thiếu giáo án mẫu hoặc tài liệu tham khảo", "Không có đủ thời gian để soạn và chỉnh sửa giáo án", "Khác"], "max": 3}, {"sub": "C-6. Hướng dẫn và phản hồi trong quá trình soạn giáo án"}, {"n": 18, "q": "Những hình thức hỗ trợ nào dưới đây đã giúp ích nhiều nhất hoặc Anh/Chị cho rằng cần thiết nhất đối với việc soạn giáo án?", "t": "multi", "o": ["Cung cấp các giáo án mẫu hoàn chỉnh và cụ thể", "Hướng dẫn cách soạn giáo án theo từng giai đoạn của tiết học", "Quan sát giáo viên thực hiện tiết dạy mẫu", "Luyện tập giải thích ngữ pháp, từ vựng và xây dựng ví dụ", "Luyện tập cách viết lời nói và câu hỏi của giáo viên", "Nhận xét và góp ý riêng của giảng viên phụ trách", "Chia sẻ và thảo luận giáo án với các bạn học khác", "Có thêm cơ hội chỉnh sửa và viết lại giáo án", "Khác"], "max": 3}, {"n": 19, "q": "Những nhận xét và góp ý của giảng viên phụ trách đã giúp Anh/Chị hiểu và chỉnh sửa những vấn đề trong giáo án ở mức độ nào?", "t": "scale", "sc": "H"}, {"n": 20, "q": "Sau khi nhận được góp ý, việc chỉnh sửa giáo án của Anh/Chị khó khăn ở mức độ nào?", "t": "scale", "sc": "D"}, {"n": 21, "q": "Hãy trình bày một trường hợp cụ thể mà Anh/Chị cảm thấy khó khăn nhất trong quá trình soạn giáo án.", "h": "Nếu có thể, hãy nêu rõ Anh/Chị gặp khó khăn ở giai đoạn nào của tiết học, đang cố gắng soạn nội dung gì và vì sao nội dung đó lại khó thực hiện.", "t": "text"}, {"n": 22, "q": "Anh/Chị mong muốn được học thêm hoặc nhận hướng dẫn bổ sung về những nội dung nào liên quan đến việc soạn giáo án?", "t": "text"}, {"n": 23, "q": "Theo Anh/Chị, việc soạn giáo án cùng với các bạn học khác có hữu ích không? Vì sao? Nếu không hữu ích, hãy giải thích lý do.", "t": "text"}, {"sec": "D", "title": "NHỮNG KHÓ KHĂN VÀ HIỆU QUẢ CỦA HOẠT ĐỘNG DẠY THỬ"}, {"n": 24, "q": "Nhìn chung, việc trực tiếp thực hiện tiết dạy thử khó khăn đối với Anh/Chị ở mức độ nào?", "t": "scale", "sc": "D"}, {"n": 25, "q": "Khi thực hiện tiết dạy thử, Anh/Chị gặp khó khăn ở mức độ nào đối với các nội dung sau?", "t": "matrix", "sc": "D", "r": ["Triển khai tiết học một cách tự nhiên theo giáo án đã soạn", "Giải thích nội dung và tổ chức hoạt động trong thời gian quy định", "Giải thích ngữ pháp hoặc từ vựng phù hợp với trình độ người học", "Điều chỉnh giọng nói, tốc độ nói và phong thái phù hợp khi giảng dạy", "Đặt câu hỏi và phản hồi phù hợp với phản ứng của người học", "Sử dụng PowerPoint và các học liệu khác trong quá trình giảng dạy", "Kiểm soát tâm lý căng thẳng và duy trì sự tự tin khi giảng dạy"]}, {"n": 26, "q": "Trong quá trình dạy thử, những nội dung nào khiến Anh/Chị khó thực hiện đúng như kế hoạch đã viết trong giáo án?", "t": "multi", "o": ["Thời gian giải thích nội dung kéo dài hơn dự kiến", "Khó sử dụng lời nói của giáo viên đúng như đã viết trong giáo án", "Phản ứng thực tế của người học khác với dự đoán", "Các hoạt động học tập không diễn ra theo đúng kế hoạch", "Gặp khó khăn khi sử dụng học liệu giảng dạy", "Do căng thẳng nên quên những nội dung đã chuẩn bị", "Không có sự khác biệt đáng kể so với giáo án", "Khác"], "max": 3, "ex": ["Không có sự khác biệt đáng kể so với giáo án"]}, {"n": 27, "q": "Trải nghiệm nào trong hoạt động dạy thử mang lại nhiều lợi ích nhất cho Anh/Chị?", "t": "multi", "o": ["Trực tiếp đảm nhận vai trò của giáo viên", "Vận dụng giáo án đã chuẩn bị vào tiết dạy thực tế", "Luyện tập cách nói và giải thích của giáo viên", "Trải nghiệm phản ứng của người học", "Nhận phản hồi từ giảng viên phụ trách", "Quan sát và đánh giá tiết dạy của các bạn học khác", "Khác"], "max": 2}, {"n": 28, "q": "Hãy trình bày cụ thể tình huống hoặc trải nghiệm khiến Anh/Chị gặp khó khăn nhất trong quá trình dạy thử.", "t": "text"}, {"sec": "E", "title": "ĐÁNH GIÁ TỔNG THỂ VÀ ĐỀ XUẤT CẢI TIẾN HOẠT ĐỘNG THỰC HÀNH GIẢNG DẠY"}, {"n": 29, "q": "Nhìn chung, Anh/Chị hài lòng ở mức độ nào đối với các hoạt động thực hành trong khóa đào tạo giáo viên tiếng Hàn lần này?", "t": "scale", "sc": "S"}, {"n": 30, "q": "Hoạt động nào trong quá trình thực hành khiến Anh/Chị gặp nhiều khó khăn nhất?", "t": "single", "o": ["Dự giờ", "Soạn giáo án", "Dạy thử", "Đánh giá và góp ý giữa các bạn học", "Không có hoạt động nào đặc biệt khó khăn", "Khác"]}, {"n": 31, "q": "Hoạt động nào đã giúp ích nhiều nhất cho việc nâng cao năng lực giảng dạy tiếng Hàn của Anh/Chị?", "t": "multi", "o": ["Dự giờ", "Soạn giáo án", "Dạy thử", "Nhận phản hồi từ giảng viên phụ trách", "Đánh giá và thảo luận với các bạn học khác", "Khác"], "max": 2}, {"n": 32, "q": "Theo Anh/Chị, các hoạt động thực hành đã giúp nâng cao những năng lực giảng dạy sau đây ở mức độ nào?", "t": "matrix", "sc": "H", "r": ["Năng lực hiểu và tổ chức các giai đoạn của một tiết học tiếng Hàn", "Năng lực giải thích ngữ pháp và từ vựng", "Năng lực sử dụng ngôn ngữ của giáo viên phù hợp với trình độ người học", "Năng lực thiết kế hoạt động học tập và học liệu giảng dạy", "Sự tự tin khi trực tiếp thực hiện một tiết dạy"]}, {"n": 33, "q": "Theo Anh/Chị, điều tốt nhất hoặc hữu ích nhất mà Anh/Chị nhận được từ quá trình thực hành giảng dạy lần này là gì?", "t": "text"}, {"n": 34, "q": "Khó khăn lớn nhất mà Anh/Chị gặp phải trong quá trình thực hành giảng dạy là gì? Anh/Chị mong muốn các hoạt động thực hành được cải thiện như thế nào trong thời gian tới?", "t": "text"}];
+const QS=Q.filter(x=>x.n), REQ=QS.filter(x=>x.t!=='text');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const circ=i=>'①②③④⑤⑥⑦⑧'[i];
+const kind={single:'Chọn một đáp án',scale:'Thang đánh giá 1–5',matrix:'Thang đánh giá 1–5',text:'Câu hỏi tự luận · không bắt buộc'};
+const pills=(name,sc,na,full)=>`<div class="scale${na?' na':''}">${SC[sc].map((l,i)=>`<label class="pill"><input type="radio" name="${name}" value="${i+1}"><b>${i+1}</b>${full?`<span>${l}</span>`:''}</label>`).join('')}${na?`<label class="pill"><input type="radio" name="${name}" value="NA">${esc(na===1?'Không áp dụng':na)}</label>`:''}</div>`;
+const optList=(x,type)=>`<div class="opts">${x.o.map((o,i)=>`<label class="opt"><input type="${type}" name="q${x.n}" value="${esc(o)}">${esc(o)}</label>${o==='Khác'?`<div class="etc" hidden><input type="text" name="q${x.n}_etc" placeholder="Vui lòng ghi rõ" aria-label="Khác"></div>`:''}`).join('')}</div>`;
+function body(x){
+ if(x.t==='single')return optList(x,'radio');
+ if(x.t==='multi')return optList(x,'checkbox');
+ if(x.t==='scale')return pills('q'+x.n,x.sc,x.na,true);
+ if(x.t==='matrix')return `<div class="rows">${x.r.map((r,i)=>`<div class="row"><p>${circ(i)} ${esc(r)}</p>${pills(`q${x.n}_${i+1}`,x.sc,x.na,true)}</div>`).join('')}</div>`;
+ return `<textarea name="q${x.n}" aria-label="${esc(x.q)}" placeholder="Vui lòng trình bày cụ thể"></textarea>${x.na?`<label class="opt" style="margin-top:8px"><input type="checkbox" name="q${x.n}_na" value="1">${esc(x.na)}</label>`:''}`;
+}
+const F=document.getElementById('f');
+F.innerHTML=Q.map(x=>{
+ if(x.sec)return `<h2><span>${x.sec}</span>${esc(x.title)}</h2>`;
+ if(x.sub)return `<h3>${esc(x.sub)}</h3>`;
+ const k=x.t==='multi'?`Chọn tối đa ${x.max} đáp án`:kind[x.t];
+ return `<fieldset class="q" id="q${x.n}"><legend></legend><p class="qt"><i>${x.n}.</i><span>${esc(x.q)}</span></p><p class="qh">${k}${x.h?' · '+esc(x.h):''}</p>${body(x)}<div class="msg" role="alert"></div></fieldset>`;
+}).join('');
+
+function collect(){
+ const fd=new FormData(F),a={};
+ for(const x of QS){const k='q'+x.n;
+  if(x.t==='single'||x.t==='scale'){a[k]=fd.get(k)||'';if(x.o&&x.o.includes('Khác'))a[k+'_etc']=fd.get(k+'_etc')||''}
+  else if(x.t==='multi'){a[k]=fd.getAll(k);a[k+'_etc']=fd.get(k+'_etc')||''}
+  else if(x.t==='matrix'){x.r.forEach((_,i)=>a[`${k}_${i+1}`]=fd.get(`${k}_${i+1}`)||'')}
+  else {a[k]=(fd.get(k)||'').trim();if(x.na)a[k+'_na']=fd.get(k+'_na')?'1':''}
+ }
+ return a;
+}
+function problem(x,a){
+ const k='q'+x.n;
+ if(x.t==='single'||x.t==='scale'){if(!a[k])return 'Vui lòng chọn một câu trả lời.';if(a[k]==='Khác'&&!a[k+'_etc'].trim())return 'Vui lòng ghi rõ nội dung “Khác”.'}
+ if(x.t==='multi'){if(!a[k].length)return 'Vui lòng chọn ít nhất một đáp án.';if(a[k].includes('Khác')&&!a[k+'_etc'].trim())return 'Vui lòng ghi rõ nội dung “Khác”.'}
+ if(x.t==='matrix'){const m=x.r.map((_,i)=>a[`${k}_${i+1}`]?0:circ(i)).filter(Boolean);if(m.length)return `Vui lòng trả lời mục ${m.join(' ')}.`}
+ return '';
+}
+function fill(a){
+ for(const el of F.elements){if(!el.name||!(el.name in a))continue;const v=a[el.name];
+  if(el.type==='radio')el.checked=el.value===v;
+  else if(el.type==='checkbox')el.checked=Array.isArray(v)?v.includes(el.value):v==='1';
+  else el.value=v||'';}
+ refresh();
+}
+function refresh(){
+ const a=collect();let n=0;
+ for(const x of QS){const k='q'+x.n,fs=document.getElementById(k);
+  if(x.o&&x.o.includes('Khác')){const sel=x.t==='multi'?a[k].includes('Khác'):a[k]==='Khác';fs.querySelector('.etc').hidden=!sel}
+  if(x.t==='multi'){const sel=a[k],ex=(x.ex||[]).find(e=>sel.includes(e));
+   fs.querySelectorAll('input[type=checkbox]').forEach(c=>{c.disabled=!c.checked&&(!!ex||(x.ex||[]).includes(c.value)&&sel.length>0||sel.length>=x.max)})}
+  if(x.t==='text'&&x.na){const t=fs.querySelector('textarea');t.disabled=a[k+'_na']==='1'}
+  if(x.t!=='text'&&!problem(x,a)){n++;fs.classList.remove('err')}
+ }
+ document.getElementById('ptxt').textContent=`Đã trả lời ${n} / ${REQ.length} câu bắt buộc`;
+ document.getElementById('pbar').style.width=(n/REQ.length*100)+'%';
+ return a;
+}
+const DK='kt-survey-vi-v2';let tm;
+F.addEventListener('input',()=>{const a=refresh();clearTimeout(tm);tm=setTimeout(()=>{try{localStorage.setItem(DK,JSON.stringify(a))}catch(e){}},400)});
+try{const d=JSON.parse(localStorage.getItem(DK)||'null');if(d)fill(d)}catch(e){}
+refresh();
+
+// ▼ 구글 Apps Script 웹 앱 URL을 여기에 붙여넣으세요 (README 참고)
+const SCRIPT_URL='https://script.google.com/macros/s/AKfycbzkqfEncLOU8QTBvplZ7XOXKuuFRhGpaKN2Kw_m3EK4F_LrSE0UWh5u6IMxv4oazcbd/exec';
+const SHEET='VI';
+const prev=document.getElementById('prev');
+const say=(t,on=true)=>{prev.textContent=t;prev.classList.toggle('on',on)};
+const ETC='Khác';
+function sheetRow(a){
+ const cols=['Thời gian gửi'],row=[new Date().toLocaleString('vi-VN')];
+ for(const x of QS){const k='q'+x.n,t=x.n+'. '+x.q;
+  if(x.t==='matrix')x.r.forEach((r,i)=>{cols.push(`${t} [${circ(i)} ${r}]`);row.push(a[`${k}_${i+1}`])});
+  else{cols.push(t);row.push(Array.isArray(a[k])?a[k].join(' | '):a[k]);
+   if(x.o&&x.o.includes(ETC)){cols.push(`${t} [${ETC}]`);row.push(a[k+'_etc'])}}}
+ return {sheet:SHEET,headers:cols,row};
+}
+const btn=document.getElementById('submit');
+btn.addEventListener('click',async()=>{
+ const a=refresh();let first=null;
+ for(const x of REQ){const p=problem(x,a),fs=document.getElementById('q'+x.n);fs.classList.toggle('err',!!p);fs.querySelector('.msg').textContent=p;if(p&&!first)first=fs}
+ if(first){first.scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(!SCRIPT_URL){say('Khảo sát chưa được cấu hình nơi lưu câu trả lời. Vui lòng liên hệ người phụ trách khảo sát.');window.scrollTo({top:0,behavior:'smooth'});return}
+ btn.disabled=true;btn.textContent='Đang gửi…';
+ try{
+  await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(sheetRow(a))});
+  try{localStorage.removeItem(DK)}catch(e){}
+  F.hidden=true;say('',false);document.getElementById('done').style.display='block';document.querySelector('.bar').hidden=true;window.scrollTo({top:0});
+ }catch(e){
+  say('Không gửi được. Vui lòng kiểm tra kết nối mạng và gửi lại; nội dung đã nhập vẫn được giữ nguyên.');
+  window.scrollTo({top:0,behavior:'smooth'});
+ }finally{btn.disabled=false;btn.textContent='Gửi khảo sát'}
+});
+
+
+}
+</script>
+</body>
+</html>
